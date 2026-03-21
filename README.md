@@ -1,33 +1,41 @@
-# Projeto Aula06
+# Aula 06 - Versionamento com Git
 
-Este projeto foi desenvolvido como parte do exercício de versionamento utilizando Git e GitHub.
+Este projeto demonstra a aplicação de boas práticas de versionamento utilizando Git e GitHub.
 
-## 📌 Objetivo
+## Controle de Versão
 
-Praticar conceitos de:
-- Controle de versão com Git
-- Criação de repositório local e remoto
-- Sincronização com GitHub
-- Criação de tags e releases
-- Uso de CHANGELOG
+Foi aplicado versionamento semântico (SemVer), seguindo o padrão:
 
-## 🚀 Tecnologias utilizadas
+MAJOR.MINOR.PATCH
+
+### Versões
+
+v1.0.0
+- criação inicial do projeto
+- inclusão do arquivo CHANGELOG.md
+
+v1.0.2
+- correção de texto no arquivo INDEX.html
+
+## Tecnologias utilizadas
 
 - Git
 - GitHub
+- HTML
 
-## 📂 Estrutura do projeto
+## Comandos principais utilizados
 
-- README.md
-- CHANGELOG.md
-- (demais arquivos do projeto)
+git init
+git add
+git commit
+git pull
+git push
+git tag
 
-## 🧾 Versionamento
+## Objetivo
 
-Este projeto segue versionamento semântico:
+Demonstrar o uso de versionamento distribuído, rastreabilidade de alterações e organização de releases em ambiente de desenvolvimento.
 
-- **v1.0.0** → Versão inicial estável
+## Autor
 
-## 📜 Changelog
-
-As alterações do projeto estão documentadas no arquivo:
+Roberson Oliveira

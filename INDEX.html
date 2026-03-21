@@ -1,78 +1,182 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <h1>Projeto Aula06 - Versão Atualizada</h1>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f4f4f4;
-            margin: 0;
-            padding: 0;
-        }
+<title>Projeto Aula06 | Versionamento Git</title>
 
-        header {
-            background-color: #24292e;
-            color: white;
-            padding: 20px;
-            text-align: center;
-        }
+<style>
 
-        main {
-            padding: 20px;
-        }
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
 
-        section {
-            background: white;
-            padding: 15px;
-            margin-bottom: 15px;
-            border-radius: 8px;
-        }
+body{
+font-family: Arial, Helvetica, sans-serif;
+background: linear-gradient(120deg,#0f172a,#1e293b);
+color:#e5e7eb;
+line-height:1.6;
+}
 
-        footer {
-            background-color: #24292e;
-            color: white;
-            text-align: center;
-            padding: 10px;
-        }
-    </style>
+/* container */
+.container{
+max-width:1000px;
+margin:auto;
+padding:20px;
+}
+
+/* header */
+header{
+text-align:center;
+padding:50px 20px;
+}
+
+header h1{
+font-size:2.5rem;
+margin-bottom:10px;
+color:#38bdf8;
+}
+
+header p{
+color:#cbd5f5;
+font-size:1.1rem;
+}
+
+/* card */
+.card{
+background:#111827;
+padding:25px;
+margin-bottom:20px;
+border-radius:12px;
+box-shadow:0 8px 20px rgba(0,0,0,0.3);
+transition:0.3s;
+}
+
+.card:hover{
+transform:translateY(-5px);
+}
+
+/* titles */
+h2{
+color:#38bdf8;
+margin-bottom:10px;
+}
+
+/* list */
+ul{
+padding-left:20px;
+}
+
+li{
+margin-bottom:8px;
+}
+
+/* version badge */
+.badge{
+display:inline-block;
+padding:6px 12px;
+border-radius:20px;
+background:#22c55e;
+color:#022c22;
+font-weight:bold;
+margin-top:10px;
+}
+
+/* footer */
+footer{
+text-align:center;
+padding:20px;
+margin-top:30px;
+font-size:0.9rem;
+color:#94a3b8;
+}
+
+.link{
+color:#38bdf8;
+text-decoration:none;
+}
+
+.link:hover{
+text-decoration:underline;
+}
+
+</style>
+
 </head>
+
 <body>
 
 <header>
-    <h1>Projeto Aula06</h1>
-    <p>Exercício de Versionamento</p>
+<h1>Projeto Aula06</h1>
+<p>Prática de Versionamento com Git e GitHub</p>
 </header>
 
-<main>
-    <section>
-        <h2>📌 Sobre o Projeto</h2>
-        <p>
-            Este projeto foi criado para praticar versionamento com Git e 
-            publicação no GitHub.
-        </p>
-    </section>
+<div class="container">
 
-    <section>
-        <h2>🚀 Funcionalidades</h2>
-        <ul>
-            <li>Estrutura inicial do projeto</li>
-            <li>Página HTML simples</li>
-            <li>Controle de versão com Git</li>
-        </ul>
-    </section>
+<div class="card">
 
-    <section>
-        <h2>📦 Versão</h2>
-        <p>Versão atual: <strong>1.0.0</strong></p>
-    </section>
-</main>
+<h2>📌 Sobre o Projeto</h2>
+
+<p>
+Este projeto demonstra a aplicação de versionamento de código utilizando Git,
+incluindo commits semânticos, criação de tags e publicação em repositório remoto.
+</p>
+
+</div>
+
+
+<div class="card">
+
+<h2>🚀 Funcionalidades</h2>
+
+<ul>
+<li>Estrutura inicial do projeto</li>
+<li>Página HTML estilizada</li>
+<li>Controle de versão com Git</li>
+<li>Publicação no GitHub</li>
+<li>Versionamento semântico</li>
+
+</ul>
+
+</div>
+
+
+<div class="card">
+
+<h2>📦 Versão Atual</h2>
+
+<span class="badge">v1.0.2</span>
+
+</div>
+
+
+<div class="card">
+
+<h2>🔗 Repositório</h2>
+
+<p>
+Código disponível em:
+<br>
+<a class="link" href="https://github.com/RobersonCodes/Aula-06" target="_blank">
+github.com/RobersonCodes/Aula-06
+</a>
+</p>
+
+</div>
+
+</div>
 
 <footer>
-    <p>Desenvolvido por Roberson de Oliveira - 2026</p>
+
+<p>
+Desenvolvido por Roberson de Oliveira • 2026
+</p>
+
 </footer>
 
 </body>
+
 </html>
