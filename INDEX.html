@@ -1,182 +1,226 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projeto Aula06 | Versionamento com Git</title>
 
-<title>Projeto Aula06 | Versionamento Git</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-<style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            color: #e5e7eb;
+            line-height: 1.6;
+        }
 
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-}
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
 
-body{
-font-family: Arial, Helvetica, sans-serif;
-background: linear-gradient(120deg,#0f172a,#1e293b);
-color:#e5e7eb;
-line-height:1.6;
-}
+        header {
+            text-align: center;
+            padding: 60px 20px 40px;
+        }
 
-/* container */
-.container{
-max-width:1000px;
-margin:auto;
-padding:20px;
-}
+        header h1 {
+            font-size: 2.7rem;
+            color: #38bdf8;
+            margin-bottom: 10px;
+        }
 
-/* header */
-header{
-text-align:center;
-padding:50px 20px;
-}
+        header p {
+            color: #cbd5e1;
+            font-size: 1.1rem;
+        }
 
-header h1{
-font-size:2.5rem;
-margin-bottom:10px;
-color:#38bdf8;
-}
+        .hero-badge {
+            display: inline-block;
+            margin-top: 18px;
+            background: #22c55e;
+            color: #052e16;
+            padding: 8px 16px;
+            border-radius: 999px;
+            font-weight: bold;
+        }
 
-header p{
-color:#cbd5f5;
-font-size:1.1rem;
-}
+        .grid {
+            display: grid;
+            gap: 20px;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            margin-top: 20px;
+        }
 
-/* card */
-.card{
-background:#111827;
-padding:25px;
-margin-bottom:20px;
-border-radius:12px;
-box-shadow:0 8px 20px rgba(0,0,0,0.3);
-transition:0.3s;
-}
+        .card {
+            background: rgba(17, 24, 39, 0.95);
+            border: 1px solid rgba(148, 163, 184, 0.15);
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
 
-.card:hover{
-transform:translateY(-5px);
-}
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 28px rgba(0, 0, 0, 0.35);
+        }
 
-/* titles */
-h2{
-color:#38bdf8;
-margin-bottom:10px;
-}
+        .card h2 {
+            color: #38bdf8;
+            margin-bottom: 12px;
+            font-size: 1.3rem;
+        }
 
-/* list */
-ul{
-padding-left:20px;
-}
+        .card p {
+            color: #dbe4ee;
+        }
 
-li{
-margin-bottom:8px;
-}
+        ul {
+            padding-left: 20px;
+        }
 
-/* version badge */
-.badge{
-display:inline-block;
-padding:6px 12px;
-border-radius:20px;
-background:#22c55e;
-color:#022c22;
-font-weight:bold;
-margin-top:10px;
-}
+        li {
+            margin-bottom: 8px;
+            color: #dbe4ee;
+        }
 
-/* footer */
-footer{
-text-align:center;
-padding:20px;
-margin-top:30px;
-font-size:0.9rem;
-color:#94a3b8;
-}
+        .version-box {
+            margin-top: 12px;
+        }
 
-.link{
-color:#38bdf8;
-text-decoration:none;
-}
+        .version-tag {
+            display: inline-block;
+            padding: 8px 14px;
+            border-radius: 999px;
+            background: #22c55e;
+            color: #052e16;
+            font-weight: bold;
+        }
 
-.link:hover{
-text-decoration:underline;
-}
+        .tech-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
 
-</style>
+        .tech {
+            background: #0f172a;
+            border: 1px solid #334155;
+            padding: 8px 12px;
+            border-radius: 10px;
+            color: #cbd5e1;
+            font-size: 0.95rem;
+        }
 
+        .repo-section {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 15px;
+            background: #38bdf8;
+            color: #082f49;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 12px 20px;
+            border-radius: 10px;
+            transition: 0.25s ease;
+        }
+
+        .btn:hover {
+            background: #0ea5e9;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            color: #94a3b8;
+            margin-top: 30px;
+            border-top: 1px solid rgba(148, 163, 184, 0.15);
+        }
+
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
 </head>
-
 <body>
 
-<header>
-<h1>Projeto Aula06</h1>
-<p>Prática de Versionamento com Git e GitHub</p>
-</header>
+    <header>
+        <div class="container">
+            <h1>Projeto Aula06</h1>
+            <p>Prática de versionamento com Git e GitHub</p>
+            <span class="hero-badge">Versão atual: v1.0.2</span>
+        </div>
+    </header>
 
-<div class="container">
+    <main class="container">
+        <div class="grid">
+            <section class="card">
+                <h2>📌 Sobre o Projeto</h2>
+                <p>
+                    Este projeto foi desenvolvido para praticar versionamento de código,
+                    organização de commits, uso de tags e publicação em repositório remoto.
+                </p>
+            </section>
 
-<div class="card">
+            <section class="card">
+                <h2>🚀 Funcionalidades</h2>
+                <ul>
+                    <li>Estrutura inicial do projeto</li>
+                    <li>Página HTML organizada e estilizada</li>
+                    <li>Controle de versão com Git</li>
+                    <li>Publicação no GitHub</li>
+                    <li>Uso de tags para versionamento</li>
+                </ul>
+            </section>
 
-<h2>📌 Sobre o Projeto</h2>
+            <section class="card">
+                <h2>🛠 Tecnologias</h2>
+                <div class="tech-list">
+                    <span class="tech">HTML5</span>
+                    <span class="tech">CSS3</span>
+                    <span class="tech">Git</span>
+                    <span class="tech">GitHub</span>
+                </div>
+            </section>
 
-<p>
-Este projeto demonstra a aplicação de versionamento de código utilizando Git,
-incluindo commits semânticos, criação de tags e publicação em repositório remoto.
-</p>
+            <section class="card">
+                <h2>📦 Versionamento</h2>
+                <p>
+                    O projeto segue versionamento semântico, com evolução por meio de commits
+                    e tags anotadas.
+                </p>
+                <div class="version-box">
+                    <span class="version-tag">v1.0.2</span>
+                </div>
+            </section>
+        </div>
 
-</div>
+        <section class="card repo-section">
+            <h2>🔗 Repositório</h2>
+            <p>Acesse o projeto publicado no GitHub:</p>
+            <a class="btn" href="https://github.com/RobersonCodes/Aula-06" target="_blank">
+                Ver no GitHub
+            </a>
+        </section>
+    </main>
 
-
-<div class="card">
-
-<h2>🚀 Funcionalidades</h2>
-
-<ul>
-<li>Estrutura inicial do projeto</li>
-<li>Página HTML estilizada</li>
-<li>Controle de versão com Git</li>
-<li>Publicação no GitHub</li>
-<li>Versionamento semântico</li>
-
-</ul>
-
-</div>
-
-
-<div class="card">
-
-<h2>📦 Versão Atual</h2>
-
-<span class="badge">v1.0.2</span>
-
-</div>
-
-
-<div class="card">
-
-<h2>🔗 Repositório</h2>
-
-<p>
-Código disponível em:
-<br>
-<a class="link" href="https://github.com/RobersonCodes/Aula-06" target="_blank">
-github.com/RobersonCodes/Aula-06
-</a>
-</p>
-
-</div>
-
-</div>
-
-<footer>
-
-<p>
-Desenvolvido por Roberson de Oliveira • 2026
-</p>
-
-</footer>
+    <footer>
+        <p>Desenvolvido por Roberson de Oliveira • 2026</p>
+    </footer>
 
 </body>
-
 </html>
